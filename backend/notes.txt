@@ -1,0 +1,15 @@
+process.exit(1) is important to stop the server from running when there is an error - allowing docker or any other process to restart the container
+
+the database doesn't start till a query is made to it, even though the connection string is set in the .env file
+
+status (401) is for unauthorized requests
+
+status (404) is for not found
+status (500) is for server errors
+
+NOTE: We logout using both post and get but The convention is POST for logout because:
+
+GET requests should be idempotent and have no side effects — they just fetch data. Logout has a side effect: it destroys a session/cookie.
+
+Security — a GET /logout can be triggered by simply loading an image tag or a link in an email: <img src="https://yourapp.com/logout">. A POST requires an intentional form submission or fetch call.
+HTTP semantics — you're performing an action (destroying a session), not fetching a resource.
